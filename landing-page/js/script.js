@@ -11,7 +11,54 @@
     el.hidden = false;
   }
 
+
+  // Live mode (fleet flag): set <meta name="drumstr-live" content="true"> when
+  // the studio is ready to broadcast daily blocks. Default = Coming Soon.
+  function nextBlockInfo() {
+    var parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "America/Denver",
+      year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", weekday: "short", hour12: false,
+    }).formatToParts(new Date());
+    var map = {};
+    parts.forEach(function (p) { map[p.type] = p.value; });
+    var y = Number(map.year), m = Number(map.month), d = Number(map.day);
+    var hour = Number(map.hour) % 24, minute = Number(map.minute);
+    var wd = map.weekday;
+    var weekend = wd === "Sat" || wd === "Sun";
+    var afterBlock = hour > 17 || (hour === 17 && minute > 10);
+    var today = !weekend && !afterBlock;
+    var base = new Date(Date.UTC(y, m - 1, d));
+    if (weekend || afterBlock) {
+      do { base.setUTCDate(base.getUTCDate() + 1); } while (base.getUTCDay() === 0 || base.getUTCDay() === 6);
+    }
+    var slug = base.toISOString().slice(0, 10);
+    return {
+      slug: "drumstr-block-" + slug,
+      label: today ? "Join Today's Block" : "Join the Next Block",
+    };
+  }
+
+  function applyLiveMode() {
+    var meta = document.querySelector('meta[name="drumstr-live"]');
+    var live = meta && String(meta.getAttribute("content")).toLowerCase() === "true";
+    if (!live) return;
+    var info = nextBlockInfo();
+    var cta = document.getElementById("live-cta");
+    var link = document.getElementById("room-link");
+    var waitlistCta = document.getElementById("waitlist-cta");
+    var pill = document.getElementById("hero-pill");
+    if (link) {
+      link.href = "https://av.drumfreeexperience.org/join/" + info.slug + "?drumMode=1";
+      link.textContent = info.label;
+    }
+    if (cta) cta.hidden = false;
+    if (waitlistCta) waitlistCta.hidden = true;
+    if (pill) pill.textContent = "Live · Weekdays 5 PM MT";
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
+    applyLiveMode();
     var params = new URLSearchParams(window.location.search);
     var confirmed = params.get("confirmed");
     var unsubscribed = params.get("unsubscribed");

@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Drumstr — a free 10-minute group drum block, every weekday at 5 PM Mountain. Coming soon. Just drum.">
+  <meta name="drumstr-live" content="false">
   <title>Drumstr — Just Drum. Coming Soon.</title>
   <link rel="icon" type="image/svg+xml" href="images/logo.svg">
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -51,11 +52,14 @@
   </nav>
 
   <main class="just-main">
-    <span class="soon-pill">Coming Soon</span>
+    <span class="soon-pill" id="hero-pill">Coming Soon</span>
     <h1 class="just-title">Just Drum.</h1>
     <p class="just-sub">Free. 10 minutes. Every weekday, 5 PM Mountain.</p>
     <p class="just-note">The studio is coming soon. No account. No app. A link, a mic, some drums — or pots, or hands — and ten minutes together. Leave your email and we'll send one note when the first block goes live.</p>
-    <div class="just-cta">
+    <div class="just-cta" id="live-cta" hidden>
+      <a id="room-link" href="#" class="btn btn-primary btn-lg">Join the block</a>
+    </div>
+    <div class="just-cta" id="waitlist-cta">
       <a href="#waitlist" class="btn btn-primary btn-lg">Get the first block</a>
     </div>
     <p class="just-links">
