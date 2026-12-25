@@ -3,23 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Drumstr — a free 10-minute group drum block, every weekday at 5 PM Mountain. Just drum. We'll explain later.">
-  <title>Drumstr — Just Drum.</title>
+  <meta name="description" content="Drumstr — a free 10-minute group drum block, every weekday at 5 PM Mountain. Coming soon. Just drum.">
+  <title>Drumstr — Just Drum. Coming Soon.</title>
   <link rel="icon" type="image/svg+xml" href="images/logo.svg">
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <style>
     .just-main { min-height: calc(100vh - 80px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 20px; }
+    .soon-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 999px; background: rgba(212, 175, 55, 0.16); border: 1px solid rgba(212, 175, 55, 0.55); color: var(--gold); font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 22px; }
+    .soon-pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); display: inline-block; }
     .just-title { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: clamp(3rem, 10vw, 6rem); color: var(--brown); line-height: 1.05; margin-bottom: 18px; }
     .just-sub { font-size: 1.25rem; color: var(--brown); opacity: 0.85; margin-bottom: 8px; }
-    .just-note { font-size: 1rem; color: var(--brown); opacity: 0.6; margin-bottom: 36px; }
+    .just-note { font-size: 1rem; color: var(--brown); opacity: 0.72; margin-bottom: 30px; max-width: 520px; line-height: 1.6; }
     .just-cta { margin-bottom: 22px; }
     .just-links { font-size: 0.95rem; opacity: 0.75; }
     .just-links a { color: var(--gold); margin: 0 12px; }
-    .just-cta { padding: 40px 20px 60px; background: var(--white); text-align: center; }
-    .just-cta h2 { font-family: 'Fredoka', sans-serif; color: var(--brown); font-size: 1.3rem; margin-bottom: 8px; }
-    .just-cta p { color: var(--brown); opacity: 0.8; max-width: 480px; margin: 0 auto 20px; }
-    .just-cta iframe { max-width: 480px; width: 100%; border: 0; margin: 0 auto; display: block; }
+    .just-signup { padding: 44px 20px 60px; background: var(--white); text-align: center; }
+    .just-signup h2 { font-family: 'Fredoka', sans-serif; color: var(--brown); font-size: 1.3rem; margin-bottom: 8px; }
+    .just-signup p { color: var(--brown); opacity: 0.8; max-width: 480px; margin: 0 auto 18px; }
+    .waitlist-form { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 520px; margin: 0 auto; }
+    .waitlist-form input[type="email"] { flex: 1 1 240px; min-width: 0; padding: 12px 16px; border-radius: 10px; border: 1px solid rgba(90, 60, 30, 0.28); font-family: 'Inter', sans-serif; font-size: 1rem; background: #fff; color: var(--brown); }
+    .waitlist-form input[type="email"]:focus { outline: 2px solid rgba(212, 175, 55, 0.65); outline-offset: 2px; }
+    .waitlist-form button { border: 0; cursor: pointer; }
+    .waitlist-form button[disabled] { opacity: 0.6; cursor: wait; }
+    .waitlist-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .waitlist-note { margin-top: 12px !important; font-size: 0.82rem; opacity: 0.62 !important; }
+    .waitlist-status { max-width: 520px; margin: 14px auto 0; padding: 10px 14px; border-radius: 10px; font-size: 0.95rem; background: rgba(212, 175, 55, 0.14); border: 1px solid rgba(212, 175, 55, 0.45); color: var(--brown); }
+    .waitlist-status[hidden] { display: none; }
+    .waitlist-status.is-error { background: rgba(180, 60, 40, 0.1); border-color: rgba(180, 60, 40, 0.4); }
     .just-how { padding: 50px 20px; background: var(--white); text-align: center; }
     .just-how p { max-width: 520px; margin: 0 auto; color: var(--brown); line-height: 1.7; }
   </style>
@@ -40,15 +51,16 @@
   </nav>
 
   <main class="just-main">
+    <span class="soon-pill">Coming Soon</span>
     <h1 class="just-title">Just Drum.</h1>
     <p class="just-sub">Free. 10 minutes. Every weekday, 5 PM Mountain.</p>
-    <p class="just-note">No account. No app. Nothing to figure out — we'll explain later.</p>
+    <p class="just-note">The studio is coming soon. No account. No app. A link, a mic, some drums — or pots, or hands — and ten minutes together. Leave your email and we'll send one note when the first block goes live.</p>
     <div class="just-cta">
-      <a id="room-link" href="https://av.drumfreeexperience.org/join/drumstr-block-2026-10-16?drumMode=1" class="btn btn-primary btn-lg" hidden>Join Today's Block</a>
+      <a href="#waitlist" class="btn btn-primary btn-lg">Get the first block</a>
     </div>
     <p class="just-links">
       <a href="vision.html">What is this?</a>
-      <a href="https://drumfreeexperience.org" target="_blank" rel="noopener">Details at Drum Free Experience</a>
+      <a href="https://drumfreeexperience.org" target="_blank" rel="noopener">Drum Free Experience</a>
     </p>
   </main>
 
@@ -59,11 +71,17 @@
     </div>
   </section>
 
-  <section class="just-cta">
+  <section class="just-signup" id="waitlist">
     <div class="container">
-      <h2>New here? Get the next block in your inbox.</h2>
+      <h2>Get the first block in your inbox.</h2>
       <p>One email when a block is announced. No spam, no account, unsubscribe anytime.</p>
-      <iframe src="https://drumfreeexperience.org/?fluentform_embed=1&amp;form_id=1" loading="lazy" title="DFE email signup"></iframe>
+      <form id="waitlist-form" class="waitlist-form" novalidate>
+        <input type="email" id="waitlist-email" name="email" placeholder="you@example.com" autocomplete="email" required aria-label="Email address">
+        <input type="text" name="website" class="waitlist-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" class="btn btn-primary" id="waitlist-submit">Notify me</button>
+      </form>
+      <p class="waitlist-note">We only email about Drumstr blocks. Unsubscribe anytime.</p>
+      <div id="waitlist-status" class="waitlist-status" role="status" aria-live="polite" hidden></div>
     </div>
   </section>
 
