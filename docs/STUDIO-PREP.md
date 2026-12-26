@@ -6,6 +6,8 @@
 ## 1. What is already ready (software)
 
 - **Coming Soon landing** (source `landing-page/`, deployed `/var/www/drumstr`, nginx `infra/nginx/drumstr.conf`): no room link exposed yet; email-only waitlist with double opt-in via DFE SMTP (`drumcall@drumfreeexperience.org`), unsubscribe, honeypot, optional Turnstile; MC API `/api/drumstr/{subscribe,verify,unsubscribe}` → Directus `drumstr_subscribers`; announcement log in `drumstr_announcements`; telemetry events under actor `drumstr` (no PII).
+- **Live switch:** `<meta name="drumstr-live" content="false">` in `index.html`. Flip to `true` (and redeploy landing) when the studio is ready: shows Join Today's/Next Block → `https://av.drumfreeexperience.org/join/drumstr-block-YYYY-MM-DD?drumMode=1`, pill becomes "Live · Weekdays 5 PM MT".
+- **Announcement API:** `POST /api/drumstr/announce` (internal token `M4M_INTERNAL_TOKEN`; `test_email`, `dry_run`, or broadcast to confirmed subscribers, cap 200/call, per-subscriber unsubscribe link). Logs `drumstr_announcements` + ops telemetry. MCP `privaflow_session_announce` uses it when `DRUMSTR_ANNOUNCE_URL` + `M4M_INTERNAL_TOKEN` are set (FluentCRM only fallback).
 - **Directus schema** (idempotent `scripts/db/setup-drumstr-directus.mjs` in mission-control): `drumstr_subscribers`, `dfe_sessions`, `drumstr_attendance`, `drumstr_announcements`, `drumstr_tips`.
 - **MiroTalk SFU** (`av.drumfreeexperience.org`): pinned `mirotalk/sfu@sha256:95f0…` (v3.1.28), drum-mode patches mounted (`infra/patches/`), host protection ON (`HOST_PROTECTED=true`, username `moses`, creds in `~/repos/mission-control/.secrets/drumstr-av-host.txt`), only host is presenter (`PRESENTER_JOIN_FIRST=false`, `PRESENTERS=moses`), lobby/lock-room/raise-hand/screen buttons ON, recording/RTMP/file-sharing OFF, stats ON, CORS restricted, `TRUST_PROXY=true`, port `3010` bound to localhost (only SFU UDP/TCP 40000–40200 public).
 - **Origin nginx**: default-deny for unknown hosts, HSTS/CSP/security headers, LE certs; `drumstr.` vhost ready (DNS cutover pending Cloudflare token).
@@ -54,7 +56,7 @@
 ## 7. Daily block lifecycle (when live)
 
 - **Schedule:** Mon–Fri 5:00 PM America/Denver (10 minutes); confirm when live.
-- **T-24h:** announce (email to confirmed subscribers + Telegram channel + Nostr if key configured + site).
+- **T-24h:** announce (email to confirmed subscribers via `/api/drumstr/announce` / MCP `privaflow_session_announce` + Telegram channel + Nostr if key configured + site).
 - **T-10m:** reminder.
 - **T-5m:** open room; host logs in; guests join.
 - **T-0 → T-10m:** live; Host monitors probes/telemetry.
