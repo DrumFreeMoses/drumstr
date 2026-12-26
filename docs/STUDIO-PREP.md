@@ -10,12 +10,12 @@
 - **Announcement API:** `POST /api/drumstr/announce` (internal token `M4M_INTERNAL_TOKEN`; `test_email`, `dry_run`, or broadcast to confirmed subscribers, cap 200/call, per-subscriber unsubscribe link). Logs `drumstr_announcements` + ops telemetry. MCP `privaflow_session_announce` uses it when `DRUMSTR_ANNOUNCE_URL` + `M4M_INTERNAL_TOKEN` are set (FluentCRM only fallback).
 - **Directus schema** (idempotent `scripts/db/setup-drumstr-directus.mjs` in mission-control): `drumstr_subscribers`, `dfe_sessions`, `drumstr_attendance`, `drumstr_announcements`, `drumstr_tips`.
 - **MiroTalk SFU** (`av.drumfreeexperience.org`): pinned `mirotalk/sfu@sha256:95f0…` (v3.1.28), drum-mode patches mounted (`infra/patches/`), host protection ON (`HOST_PROTECTED=true`, username `moses`, creds in `~/repos/mission-control/.secrets/drumstr-av-host.txt`), only host is presenter (`PRESENTER_JOIN_FIRST=false`, `PRESENTERS=moses`), lobby/lock-room/raise-hand/screen buttons ON, recording/RTMP/file-sharing OFF, stats ON, CORS restricted, `TRUST_PROXY=true`, port `3010` bound to localhost (only SFU UDP/TCP 40000–40200 public).
-- **Cloudflare cutover done (2026-12-26):** `drumstr.drumfreeexperience.org` → A `204.168.251.185` proxied (Coming Soon + waitlist live); `av.` proxied; stale `flow`/`lake` + malformed tunnel CNAME removed; `git.` kept DNS-only for registry pushes; email links now canonical at `https://drumstr.drumfreeexperience.org` (`DRUMSTR_LINK_BASE` unset). Asset URLs versioned (`?v=20261226`) to bypass Cloudflare cache; `/drumstr` on apex still old WP until a Cloudflare Redirect Rule is added (token lacks Rulesets/Settings perms).
+- **Cloudflare cutover done (2026-12-26):** `drumstr.drumfreeexperience.org` → A `204.168.251.185` proxied (Coming Soon + waitlist live); `av.` proxied; stale `flow`/`lake` + malformed tunnel CNAME removed; `git.` kept DNS-only for registry pushes; email links canonical at `https://drumstr.drumfreeexperience.org` (`DRUMSTR_LINK_BASE` unset); apex `drumfreeexperience.org/drumstr` → 301 → `drumstr.` (Cloudflare Redirect Rule, query string preserved; `/community` WP untouched). Asset URLs versioned (`?v=20261226`) to bypass Cloudflare cache.
 - **Warden**: container + HTTP probes + landing check + cert/disk/backup heartbeat every 60s.
 
 ## 2. Still blocked on owner (not blocking prep)
 
-- Cloudflare extra permissions (or dashboard actions): Redirect Rule for apex `/drumstr` → `https://drumstr.drumfreeexperience.org/`, WAF/Access/Turnstile; optional Cache Purge permission.
+- Cloudflare extra permissions (or dashboard actions): WAF/rate-limits/Access/Turnstile; optional Cache Purge permission.
 - New Telegram bot token (revoke exposed one) + Telegram user ID / ops chat ID → alerts + approval buttons; optional public announcements channel.
 - Wallet of Satoshi Lightning address (or LNURL) for tip links/zaps.
 - HQ location + gear purchase budget/timeline.
