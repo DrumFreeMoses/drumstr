@@ -15,9 +15,9 @@
 
 ## 2. Still blocked on owner (not blocking prep)
 
-- Cloudflare extra permissions (or dashboard actions): WAF/rate-limits/Access/Turnstile; optional Cache Purge permission.
-- New Telegram bot token (revoke exposed one) + Telegram user ID / ops chat ID → alerts + approval buttons; optional public announcements channel.
-- Wallet of Satoshi Lightning address (or LNURL) for tip links/zaps.
+- **Wallet/Lightning addresses (owner working on wallets):** interim free branded address (Alby/Coinos/Blink), facilitator addresses, DFE sustain target, gift-pool address. WoS `@walletofsatoshi.com` is gated on 10 txns + 100k sats — don't spend sats just to qualify; switch when natural volume earns it.
+- First-sats grant amount + monthly cap + sponsor source (approval-gated spend).
+- Cloudflare Access/Turnstile optional account permissions (WAF/rate-limits/managed ruleset/redirect/HSTS/Always HTTPS are live).
 - HQ location + gear purchase budget/timeline.
 
 ## 3. Broadcast path
@@ -50,7 +50,7 @@
 3. Camera framing (host + drums), lighting/contrast check; screen share once.
 4. 10-minute timer; host close/wrap script; fallback plan (audio-only link, restart container, phone bridge).
 5. Moderation: lock room, lobby, kick/mute; consent note if recording.
-6. After: mark session complete, verify telemetry run/events, attendance, announcement log, tip link (WoS), thank-you email.
+6. After: mark session complete, verify telemetry run/events, attendance, announcement log, Lightning links (facilitator + DFE sustain + gift pool), thank-you email.
 7. Repeat a second dry run with a second facilitator/guest before announcing daily blocks.
 
 ## 7. Daily block lifecycle (when live)
@@ -60,5 +60,14 @@
 - **T-10m:** reminder.
 - **T-5m:** open room; host logs in; guests join.
 - **T-0 → T-10m:** live; Host monitors probes/telemetry.
-- **Close:** mark session complete, attendance count, thank-you email + Lightning tip link (Wallet of Satoshi address), log tips in `drumstr_tips`.
-- **After:** weekly metrics review (subs, attendance, returning, tips, deliverability) in Mission Control.
+- **Close:** mark session complete, attendance count, thank-you email + Lightning links (facilitator direct, DFE sustain, gift pool; first-sats claim for newcomers), log tips/grants in `drumstr_tips`.
+- **After:** weekly value-flow review (subs, attendance, returning, wallets funded, first zaps, tips to facilitators/DFE/gift pool, deliverability) in Mission Control.
+
+
+## 8. Payments & value flow (revised 2026-12-26)
+
+- **Free entry always**; money is never a gate. Payment is the orange-pill curriculum and the circle's reciprocity, not a checkout tacked onto the end.
+- **Four flows:** (1) First Sats / Orange-Pill Fund — small sponsor-funded grant (500–1,000 sats target) + guided first zap for newcomers; (2) Facilitators — direct Lightning tips to their own address at launch, no hidden cut; (3) Gift a Seat / Pass It On — anonymous gift-pool sats/seats for attendees in need; (4) DFE sustain — separate labeled target + patrons/sponsors.
+- **Rails now:** static Lightning addresses/LNURL + QR, ledger in Directus (`drumstr_tips`), links in announcements/thank-you emails. No MoneyDevKit, no custody, no automated splits until Phase 2; WoS address gated (10 txns + 100k sats) → interim free branded address.
+- **Geb 10 link:** Mate4Me's Geb 10 competency unlock (Bitcoin/Lightning mastery) is the hinge; first wallet + first sats + first zap are the proof; the vignette completes the exchange.
+- Canonical strategy: `mission-control/docs/PAYMENT-STRATEGY.md`.

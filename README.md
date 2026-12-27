@@ -9,7 +9,7 @@
 Pick a time above, click "Join Room", and drum with us!
 
 - **Free to join** — every Drum Block is free
-- **Optional tip** — support facilitators via Lightning (sliding scale: 0 sats → ∞)
+- **Optional tip** — tip facilitators directly via Lightning (sliding scale: 0 sats → ∞), pass sats forward to the gift pool, or claim first sats if you're new
 - **No signup** — join anonymously via Nostr or just click the link
 - **10 minutes** — intentionally short for daily engagement
 - **Every day** — at 5:00 PM Mountain Time (4 PM PST / 7 PM EST), Mon-Fri
@@ -42,7 +42,7 @@ Pick a time above, click "Join Room", and drum with us!
 
 ### For Facilitators
 - Facilitate a Drum Block
-- You receive 80% of tips
+- Tips go directly to your own Lightning address (no hidden cut)
 - Email us or open an issue
 
 ### For Community
@@ -64,12 +64,12 @@ Drumstr is a **community-owned platform** for real-time, on-demand facilitated d
 - **Open source** — CC0 1.0 Universal (public domain) — fork and build your own, no permission needed
 - **Bitcoin-native** — Lightning Network for payments, self-custodial
 - **Nostr-native** — decentralized identity, no surveillance
-- **Transparent** — 80/20 split (facilitator/platform), public roadmap
+- **Transparent** — direct facilitator tips, separate DFE sustain + gift pool, public roadmap
 
 ### How It Works
 1. **Join a Block** — Click room link at 5:00 PM MT, Mon-Fri
 2. **Drum Together** — 10 minutes of collective drumming
-3. **Optional Tip** — Support facilitators via Lightning (sliding scale)
+3. **Optional Tip** — Support the facilitator directly on Lightning (sliding scale), or pass sats forward to the gift pool
 4. **Come Back** — Do it again tomorrow
 
 ---
@@ -81,7 +81,7 @@ Drumstr is a **community-owned platform** for real-time, on-demand facilitated d
 | Backend | Node.js + Express + PostgreSQL | API, user auth, event management |
 | Frontend | React / Next.js | Web app (desktop + mobile web) |
 | Mobile | React Native + Expo | Native iOS + Android app |
-| Payments | MoneyDevKit + Lightning Network | Sliding-scale tips, instant settlement |
+| Payments | Lightning addresses / LNURL + ledger (MoneyDevKit deferred to Phase 2) | Sliding-scale tips, direct facilitator support, gift pool, sponsor-funded first sats |
 | A/V | MiroTalk SFU + HiveTalk | Real-time video/audio, Nostr integration |
 | Identity | Nostr (NIP-07, NIP-98) | Decentralized auth, no passwords |
 | Relay | nostr-rs-relay | Self-hosted Nostr relay at relay.drumstr.app |
@@ -95,11 +95,12 @@ Drumstr is a **community-owned platform** for real-time, on-demand facilitated d
 - ✅ Landing page live (dfe.org/drumstr)
 - ✅ Daily Drum Blocks launching
 - ✅ GitHub repo open for contributions
-- ✅ Manual payment processing (MoneyDevKit)
+- ✅ Waitlist + public landing live (drumstr.drumfreeexperience.org)
+- 🔜 Payment rails: interim free Lightning address + direct facilitator tips + gift pool + first-sats grants (see `mission-control/docs/PAYMENT-STRATEGY.md`)
+- 🔜 Automated splits / MoneyDevKit (Phase 2, explicit 80/20 covenant only if adopted)
 - 🔜 Web app (React, full auth)
 - 🔜 Mobile app (Expo)
 - 🔜 Backend API (Node.js + PostgreSQL)
-- 🔜 Automated payments + splits
 
 **[See full roadmap](docs/ROADMAP.md)**
 

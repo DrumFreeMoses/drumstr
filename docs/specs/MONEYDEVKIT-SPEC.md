@@ -11,6 +11,13 @@ creation: 2026-03-07
 modified: 2026-03-07
 ---
 
+> **Status: SUPERSEDED for launch (2026-12-26).** The launch strategy is **direct Lightning
+> addresses/LNURL + ledger** (facilitator-direct tips, separate DFE sustain + gift-pool targets,
+> sponsor-funded first sats), not MoneyDevKit checkout/splits. WoS address is gated on
+> 10 txns + 100k sats; use a free branded interim address. Keep this spec as the Phase 2
+> reference for automated split payments. Canonical strategy:
+> `mission-control/docs/PAYMENT-STRATEGY.md`.
+
 ## AI Agent Rules
 1. Do not change structure or delete sections — only add content.
 2. TDD (red/green/refactor). Test webhook signature verification and split logic thoroughly.
@@ -23,6 +30,23 @@ modified: 2026-03-07
 
 # MONEYDEVKIT-SPEC — Lightning Payments & Admin Split Distribution
 
+## 0. Launch Strategy Revision (2026-12-26)
+
+Launch does **not** use MoneyDevKit, self-custodial splitting, or a checkout gate. Launch is:
+
+1. Free sessions; optional Lightning tips go **directly** to each facilitator's own Lightning address.
+2. Separate **DFE sustain** and **Gift a Seat / Pass It On** targets; no hidden rake, no custody.
+3. **First Sats / Orange-Pill Fund** — sponsor-funded small grants + guided first zap for newcomers
+   (orange-pill ladder: receive sats → first zap → backup/Lightning address → Nostr zap → gift sats).
+4. `DFE_LIGHTNING_ADDRESS` is an interim free branded address until WoS eligibility
+   (10 txns + 100k sats) is met naturally; facilitators configure their own addresses.
+5. Ledger tips/grants in Directus (`drumstr_tips`) and review value-flow metrics weekly in MC.
+6. M4M Geb 10 competency unlock is the Bitcoin/Lightning hinge; the personal vignette completes
+   the proclamation exchange (no payment required).
+
+MoneyDevKit + explicit 80/20 split (if adopted) remains Phase 2, when transaction volume justifies
+automation; nothing below overrides the launch strategy unless explicitly approved.
+
 ## 1. Project Details
 
 | Field | Value |
@@ -32,7 +56,7 @@ modified: 2026-03-07
 | Depends On | BACKEND-API-SPEC, EVENT-MGMT-SPEC |
 | Blocks | MOBILE-APP-SPEC (WebView checkout), WEB-APP-SPEC (checkout pages) |
 | Library | @moneydevkit/nextjs (web), REST API (mobile WebView) |
-| Status | MoneyDevKit is in public beta — validate before production use |
+| Status | Phase 2 reference — superseded for launch (2026-12-26) by the revised payment strategy |
 
 ## 2. End Goal
 
