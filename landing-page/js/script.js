@@ -57,8 +57,43 @@
     if (pill) pill.textContent = "Live · Weekdays 5 PM MT";
   }
 
+  function loadLightningLinks() {
+    var section = document.getElementById("support-circle");
+    var wrap = document.getElementById("support-links");
+    if (!section || !wrap) return;
+    fetch("/api/drumstr/links", { headers: { Accept: "application/json" } })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (data) {
+        if (!data || !data.ok) return;
+        var targets = data.targets || {};
+        var hrefs = data.hrefs || {};
+        var items = [];
+        if (targets.dfe) items.push({ label: "Support DFE", hint: targets.dfe, href: hrefs.dfe || ("lightning:" + targets.dfe) });
+        if (targets.giftPool) items.push({ label: "Gift pool — pass it on", hint: targets.giftPool, href: hrefs.giftPool || ("lightning:" + targets.giftPool) });
+        if (targets.facilitator) items.push({ label: "Tip a facilitator", hint: targets.facilitator, href: hrefs.facilitator || ("lightning:" + targets.facilitator) });
+        if (!items.length) return;
+        wrap.innerHTML = "";
+        items.forEach(function (item) {
+          var a = document.createElement("a");
+          a.className = "support-link";
+          a.href = item.href;
+          a.rel = "noopener";
+          var strong = document.createElement("strong");
+          strong.textContent = item.label;
+          var span = document.createElement("span");
+          span.textContent = item.hint;
+          a.appendChild(strong);
+          a.appendChild(span);
+          wrap.appendChild(a);
+        });
+        section.hidden = false;
+      })
+      .catch(function () {});
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     applyLiveMode();
+    loadLightningLinks();
     var params = new URLSearchParams(window.location.search);
     var confirmed = params.get("confirmed");
     var unsubscribed = params.get("unsubscribed");

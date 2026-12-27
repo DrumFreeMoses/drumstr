@@ -8,7 +8,7 @@
   <title>Drumstr — Just Drum. Coming Soon.</title>
   <link rel="icon" type="image/svg+xml" href="images/logo.svg">
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261226">
+  <link rel="stylesheet" href="css/style.css?v=20261227">
   <style>
     .just-main { min-height: calc(100vh - 80px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 20px; }
     .soon-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 999px; background: rgba(212, 175, 55, 0.16); border: 1px solid rgba(212, 175, 55, 0.55); color: var(--gold); font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 22px; }
@@ -34,6 +34,14 @@
     .waitlist-status.is-error { background: rgba(180, 60, 40, 0.1); border-color: rgba(180, 60, 40, 0.4); }
     .just-how { padding: 50px 20px; background: var(--white); text-align: center; }
     .just-how p { max-width: 520px; margin: 0 auto; color: var(--brown); line-height: 1.7; }
+    .just-support { padding: 44px 20px; background: rgba(212, 175, 55, 0.08); text-align: center; }
+    .just-support h2 { font-family: 'Fredoka', sans-serif; color: var(--brown); font-size: 1.3rem; margin-bottom: 8px; }
+    .just-support p { color: var(--brown); opacity: 0.82; max-width: 520px; margin: 0 auto 18px; line-height: 1.6; }
+    .support-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 720px; margin: 0 auto; }
+    .support-link { display: inline-flex; flex-direction: column; gap: 2px; padding: 12px 16px; border-radius: 10px; border: 1px solid rgba(212, 175, 55, 0.55); background: #fff; color: var(--brown); min-width: 200px; text-align: left; }
+    .support-link:hover { border-color: var(--gold-dark); }
+    .support-link strong { font-family: 'Fredoka', sans-serif; font-size: 0.95rem; color: var(--brown); }
+    .support-link span { font-size: 0.78rem; color: var(--brown); opacity: 0.7; word-break: break-all; }
   </style>
 </head>
 <body>
@@ -89,6 +97,14 @@
     </div>
   </section>
 
+  <section class="just-support" id="support-circle" hidden>
+    <div class="container">
+      <h2>Support the circle</h2>
+      <p>Free to drum, always. If you want to pass it on, Lightning is how we do it — tip a facilitator, seed the gift pool, or help sustain DFE.</p>
+      <div class="support-links" id="support-links"></div>
+    </div>
+  </section>
+
   <footer class="footer">
     <div class="container footer-grid">
       <div class="footer-brand">
@@ -109,6 +125,6 @@
     </div>
   </footer>
 
-  <script src="js/script.js?v=20261226"></script>
+  <script src="js/script.js?v=20261227"></script>
 </body>
 </html>
