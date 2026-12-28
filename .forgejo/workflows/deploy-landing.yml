@@ -1,0 +1,44 @@
+name: Deploy Landing
+
+# Pipeline-only deployment of the static Drumstr landing to /var/www/drumstr.
+# Runs on the self-hosted act_runner (ON the VPS), so no SSH keys or remote
+# shells are involved — the runner rsyncs locally, matching the Promote
+# workflow's design. Triggers: push to landing-page/** or manual dispatch.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'landing-page/**'
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Sync landing -> /var/www/drumstr + verify
+    runs-on: self-hosted
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Sync files
+        run: |
+          set -euo pipefail
+          if [ -w /var/www/drumstr ]; then
+            rsync -a --delete landing-page/ /var/www/drumstr/
+          elif sudo -n true 2>/dev/null; then
+            sudo -n rsync -a --delete landing-page/ /var/www/drumstr/
+          else
+            echo "ERROR: runner cannot write /var/www/drumstr (no write perm, no passwordless sudo)"
+            ls -ld /var/www/drumstr
+            exit 1
+          fi
+          echo "landing synced"
+
+      - name: Verify (public)
+        run: |
+          set -euo pipefail
+          curl -fsS --max-time 20 https://drumstr.drumfreeexperience.org/ -o /dev/null
+          curl -fsS --max-time 20 https://drumstr.drumfreeexperience.org/alpha.html | grep -q "Brave testers wanted"
+          curl -fsS --max-time 20 https://drumstr.drumfreeexperience.org/orientation.html | grep -q "Alpha orientation"
+          echo "LANDING DEPLOY VERIFIED"

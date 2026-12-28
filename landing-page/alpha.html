@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Join the DFE Sovereign Cloud Alpha — test Drumstr daily blocks, Mate4Me, AV con calls, the research library, and everything the machine makes.">
+  <title>Alpha — DFE Sovereign Cloud</title>
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20261227">
+  <style>
+    .alpha-main { min-height: calc(100vh - 80px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 20px; }
+    .soon-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 999px; background: rgba(212, 175, 55, 0.16); border: 1px solid rgba(212, 175, 55, 0.55); color: var(--gold); font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 22px; }
+    .soon-pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); display: inline-block; }
+    .alpha-title { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: clamp(2.4rem, 8vw, 4.5rem); color: var(--brown); line-height: 1.05; margin-bottom: 18px; }
+    .alpha-sub { font-size: 1.2rem; color: var(--brown); opacity: 0.85; margin-bottom: 8px; }
+    .alpha-note { font-size: 1rem; color: var(--brown); opacity: 0.72; margin-bottom: 26px; max-width: 560px; line-height: 1.6; }
+    .alpha-signup { padding: 40px 20px 60px; background: var(--white); text-align: center; }
+    .alpha-signup h2 { font-family: 'Fredoka', sans-serif; color: var(--brown); font-size: 1.3rem; margin-bottom: 8px; }
+    .alpha-signup p { color: var(--brown); opacity: 0.8; max-width: 520px; margin: 0 auto 18px; }
+    .alpha-form { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; text-align: left; }
+    .alpha-form .field-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .alpha-form input[type="text"],
+    .alpha-form input[type="email"] { flex: 1 1 240px; min-width: 0; padding: 12px 16px; border-radius: 10px; border: 1px solid rgba(90, 60, 30, 0.28); font-family: 'Inter', sans-serif; font-size: 1rem; background: #fff; color: var(--brown); }
+    .alpha-form input:focus { outline: 2px solid rgba(212, 175, 55, 0.65); outline-offset: 2px; }
+    .alpha-interests { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 0; }
+    .alpha-interests label { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px; border: 1px solid rgba(90, 60, 30, 0.28); font-size: 0.88rem; color: var(--brown); cursor: pointer; background: #fff; }
+    .alpha-interests label:has(input:checked) { border-color: rgba(212, 175, 55, 0.9); background: rgba(212, 175, 55, 0.12); }
+    .alpha-form button { border: 0; cursor: pointer; align-self: stretch; }
+    .alpha-form button[disabled] { opacity: 0.6; cursor: wait; }
+    .alpha-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .alpha-note-small { margin-top: 12px !important; font-size: 0.82rem; opacity: 0.62 !important; }
+    .alpha-status { max-width: 520px; margin: 14px auto 0; padding: 10px 14px; border-radius: 10px; font-size: 0.95rem; background: rgba(212, 175, 55, 0.14); border: 1px solid rgba(212, 175, 55, 0.45); color: var(--brown); }
+    .alpha-status[hidden] { display: none; }
+    .alpha-status.is-error { background: rgba(180, 60, 40, 0.1); border-color: rgba(180, 60, 40, 0.4); }
+    .alpha-links { font-size: 0.95rem; opacity: 0.75; }
+    .alpha-links a { color: var(--gold); margin: 0 12px; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="/" class="nav-brand">
+        <img src="images/logo.svg" alt="Drumstr" class="nav-logo">
+        <div class="nav-text">
+          <span class="nav-name">Drumstr</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="alpha.html" class="nav-link">Alpha</a>
+        <a href="vision.html" class="nav-link">Vision</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="alpha-main">
+    <span class="soon-pill">Sovereign Cloud · Alpha</span>
+    <h1 class="alpha-title">Brave testers wanted.</h1>
+    <p class="alpha-sub">The whole machine. Every tire, kicked. By you.</p>
+    <p class="alpha-note">Drumstr daily blocks, Mate4Me, AV con calls and team meetings, the research library — a growing family of apps on a sovereign base. Join the Alpha and help us learn what works and what sucks, before the world sees it.</p>
+    <p class="alpha-links">
+      <a href="orientation.html">Read the orientation</a>
+      <a href="index.html">Back to Drumstr</a>
+    </p>
+  </main>
+
+  <section class="alpha-signup" id="alpha-signup">
+    <div class="container">
+      <h2>Claim your Alpha seat.</h2>
+      <p>One confirmation email. Then you're in — every session, every test, every invitation.</p>
+      <form id="alpha-form" class="alpha-form" novalidate>
+        <div class="field-row">
+          <input type="text" id="alpha-name" name="name" placeholder="Your name" autocomplete="name" aria-label="Your name">
+          <input type="email" id="alpha-email" name="email" placeholder="you@example.com" autocomplete="email" required aria-label="Email address">
+        </div>
+        <input type="text" name="website" class="alpha-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="alpha-interests" role="group" aria-label="What do you want to test?">
+          <label><input type="checkbox" name="interest" value="drumstr" checked> Drumstr blocks</label>
+          <label><input type="checkbox" name="interest" value="mate4me"> Mate4Me</label>
+          <label><input type="checkbox" name="interest" value="av"> AV con calls</label>
+          <label><input type="checkbox" name="interest" value="research"> Research library</label>
+          <label><input type="checkbox" name="interest" value="everything"> Everything</label>
+        </div>
+        <button type="submit" class="btn btn-primary" id="alpha-submit">Request my seat</button>
+      </form>
+      <p class="alpha-note-small">Double opt-in. No spam. Unsubscribe anytime. Your data stays sovereign.</p>
+      <div id="alpha-status" class="alpha-status" role="status" aria-live="polite" hidden></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="images/logo.svg" alt="">
+          <span>Drumstr</span>
+        </div>
+        <p>Just drum. <a href="vision.html">The bigger vision</a> is growing.</p>
+      </div>
+      <div class="footer-links">
+        <h4>More</h4>
+        <ul>
+          <li><a href="https://drumfreeexperience.org" target="_blank" rel="noopener">Drum Free Experience</a></li>
+          <li><a href="orientation.html">Alpha orientation</a></li>
+          <li><a href="index.html">Drumstr</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/alpha.js?v=20261227"></script>
+</body>
+</html>
