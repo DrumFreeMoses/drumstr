@@ -33,6 +33,18 @@ jobs:
           fi
           echo "reins synced"
 
+      - name: Install nginx conf + reload
+        run: |
+          set -euo pipefail
+          if sudo -n true 2>/dev/null; then
+            sudo -n cp infra/nginx/reins.conf /etc/nginx/conf.d/reins.conf
+            sudo -n nginx -t
+            sudo -n systemctl reload nginx
+            echo "nginx conf installed + reloaded"
+          else
+            echo "WARN: no passwordless sudo — install infra/nginx/reins.conf manually and reload nginx"
+          fi
+
       - name: Verify (public)
         run: |
           set -euo pipefail
