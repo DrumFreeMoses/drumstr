@@ -1,11 +1,12 @@
 // Reins — content hydration (Directus CMS via /api/reins/content), themes,
-// waitlist + inquiry forms.
+// copy drafts (?draft=b|c preview), waitlist + inquiry forms.
 (function () {
   "use strict";
 
   var THEMES = ["bold", "editorial", "terminal"];
   var params = new URLSearchParams(window.location.search);
   var previewTheme = params.get("theme");
+  var previewDraft = params.get("draft");
   if (previewTheme && THEMES.indexOf(previewTheme) !== -1) {
     document.documentElement.setAttribute("data-theme", previewTheme);
   }
@@ -32,24 +33,10 @@
     if (msg) { el.textContent = msg; el.hidden = false; }
   })();
 
-  function twoCol(cards) {
-    if (!Array.isArray(cards) || !cards.length) return "";
-    return '<div class="two-col">' + cards.map(function (c) {
-      return '<div class="card"><h3>' + esc(c.title) + '</h3><p>' + esc(c.body) + '</p></div>';
-    }).join("") + "</div>";
-  }
-
-  function steps(items) {
+  function trio(items, cls) {
     if (!Array.isArray(items) || !items.length) return "";
-    return '<div class="steps">' + items.map(function (s) {
-      return '<div class="step"><span class="num">' + esc(s.num) + '</span><h3>' + esc(s.title) + '</h3><p>' + esc(s.body) + '</p></div>';
-    }).join("") + "</div>";
-  }
-
-  function cells(items) {
-    if (!Array.isArray(items) || !items.length) return "";
-    return '<div class="grid">' + items.map(function (c) {
-      return '<div class="cell"><h3>' + esc(c.title) + '</h3><p>' + esc(c.body) + '</p></div>';
+    return '<div class="trio">' + items.map(function (it) {
+      return '<div class="' + cls + '"><h3>' + esc(it.title) + '</h3><p>' + esc(it.body) + '</p></div>';
     }).join("") + "</div>";
   }
 
@@ -81,38 +68,43 @@
         '<h1 class="hero-title">' + esc(h.title) + "</h1>" +
         (h.sub ? '<p class="hero-sub">' + esc(h.sub) + "</p>" : "") +
         '<div class="hero-cta">' +
-          '<a href="' + esc(h.ctaHref || "#waitlist") + '" class="btn">' + esc(h.cta || "Get on the list") + "</a>" +
-          '<a href="' + esc(h.secondaryHref || "#what") + '" class="textlink">' + esc(h.secondary || "See what it is") + " &rarr;</a>" +
+          '<a href="' + esc(h.ctaHref || "#waitlist") + '" class="btn">' + esc(h.cta || "Get early access") + "</a>" +
+          '<a href="' + esc(h.secondaryHref || "#benefit") + '" class="textlink">' + esc(h.secondary || "See how it works") + " &rarr;</a>" +
         "</div></div></section>";
     }
 
-    if (c.moment) {
-      out += '<section id="moment" class="section"><div class="wrap narrow">' +
-        "<h2>" + esc(c.moment.title) + "</h2>" +
-        (c.moment.lede ? '<p class="lede">' + esc(c.moment.lede) + "</p>" : "") +
-        twoCol(c.moment.cards) + closer(c.moment.closer) +
+    if (c.benefit) {
+      var bf = c.benefit;
+      out += '<section id="benefit" class="section"><div class="wrap narrow">' +
+        "<h2>" + esc(bf.title) + "</h2>" +
+        (bf.lede ? '<p class="lede">' + esc(bf.lede) + "</p>" : "") +
+        trio(bf.cards, "card") +
         "</div></section>";
     }
 
-    if (c.bet) {
-      out += '<section class="section alt"><div class="wrap narrow">' +
-        "<h2>" + esc(c.bet.title) + "</h2>" +
-        (c.bet.lede ? '<p class="lede">' + esc(c.bet.lede) + "</p>" : "") +
-        steps(c.bet.steps) + closer(c.bet.closer) +
+    if (c.difference) {
+      var df = c.difference;
+      out += '<section id="difference" class="section alt"><div class="wrap narrow">' +
+        "<h2>" + esc(df.title) + "</h2>" +
+        (df.lede ? '<p class="lede">' + esc(df.lede) + "</p>" : "") +
+        trio(df.points, "cell") +
         "</div></section>";
     }
 
-    if (c.what) {
-      out += '<section id="what" class="section"><div class="wrap narrow">' +
-        "<h2>" + esc(c.what.title) + "</h2>" + cells(c.what.cells) +
+    if (c.believe) {
+      var bl = c.believe;
+      out += '<section id="believe" class="section"><div class="wrap narrow">' +
+        "<h2>" + esc(bl.title) + "</h2>" +
+        (bl.lede ? '<p class="lede">' + esc(bl.lede) + "</p>" : "") +
+        trio(bl.points, "cell") +
+        (bl.proof ? '<p class="proof">' + esc(bl.proof) + "</p>" : "") +
         "</div></section>";
     }
 
     if (c.journey) {
       out += '<section id="journey" class="section alt"><div class="wrap narrow">' +
         "<h2>" + esc(c.journey.title) + "</h2>" +
-        (c.journey.lede ? '<p class="lede">' + esc(c.journey.lede) + "</p>" : "") +
-        journey(c.journey.items) + closer(c.journey.closer) +
+        journey(c.journey.items) +
         "</div></section>";
     }
 
@@ -120,28 +112,20 @@
       var p = c.pricing;
       out += '<section id="pricing" class="section"><div class="wrap narrow">' +
         "<h2>" + esc(p.title) + "</h2>" +
-        (p.lede ? '<p class="lede">' + esc(p.lede) + "</p>" : "") +
-        (p.highlight ? '<div class="card highlight"><h3>' + esc(p.highlight.title) + "</h3><p>" + esc(p.highlight.body) + "</p></div>" : "") +
+        (p.free ? '<div class="card highlight"><h3>' + esc(p.free.title) + "</h3><p>" + esc(p.free.body) + "</p></div>" : "") +
         closer(p.closer) +
         "</div></section>";
     }
 
-    if (c.proof) {
-      out += '<section id="proof" class="section alt"><div class="wrap narrow">' +
-        "<h2>" + esc(c.proof.title) + "</h2>" +
-        (c.proof.lede ? '<p class="lede">' + esc(c.proof.lede) + "</p>" : "") +
-        "</div></section>";
-    }
-
     if (c.faq) {
-      out += '<section id="faq" class="section"><div class="wrap narrow">' +
+      out += '<section id="faq" class="section alt"><div class="wrap narrow">' +
         "<h2>" + esc(c.faq.title) + "</h2>" + faq(c.faq.items) +
         "</div></section>";
     }
 
     if (c.waitlist) {
       var w = c.waitlist;
-      out += '<section id="waitlist" class="section alt"><div class="wrap narrow">' +
+      out += '<section id="waitlist" class="section"><div class="wrap narrow">' +
         "<h2>" + esc(w.title) + "</h2>" +
         (w.lede ? '<p class="lede">' + esc(w.lede) + "</p>" : "") +
         '<form id="waitlist-form" class="form" novalidate>' +
@@ -150,7 +134,7 @@
             '<input id="wl-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required aria-label="Email address">' +
           "</div>" +
           '<input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
-          '<button type="submit" class="btn" id="wl-submit">' + esc(w.cta || "Join the waitlist") + "</button>" +
+          '<button type="submit" class="btn" id="wl-submit">' + esc(w.cta || "Get early access") + "</button>" +
         "</form>" +
         '<p class="fine">' + esc(w.note || "") + "</p>" +
         '<div id="wl-status" class="status" role="status" aria-live="polite" hidden></div>' +
@@ -159,7 +143,7 @@
 
     if (c.inquiry) {
       var q = c.inquiry;
-      out += '<section id="inquiry" class="section"><div class="wrap narrow">' +
+      out += '<section id="inquiry" class="section alt"><div class="wrap narrow">' +
         "<h2>" + esc(q.title) + "</h2>" +
         (q.lede ? '<p class="lede">' + esc(q.lede) + "</p>" : "") +
         '<form id="inquiry-form" class="form" novalidate>' +
@@ -167,7 +151,7 @@
             '<input type="text" id="inq-name" name="name" placeholder="Your name" autocomplete="name" aria-label="Your name">' +
             '<input type="email" id="inq-email" name="email" placeholder="you@example.com" autocomplete="email" required aria-label="Email address">' +
           "</div>" +
-          '<input type="text" id="inq-work" name="line_of_work" placeholder="What do you want to build? (optional)" aria-label="Line of work">' +
+          '<input type="text" id="inq-work" name="line_of_work" placeholder="What do you do? (optional)" aria-label="Line of work">' +
           '<textarea id="inq-note" name="note" rows="3" placeholder="Anything you want us to know (optional)"></textarea>' +
           '<input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
           '<button type="submit" class="btn" id="inq-submit">' + esc(q.cta || "Send") + "</button>" +
@@ -237,7 +221,7 @@
             wlForm.reset();
           })
           .catch(function () { showStatus("wl-status", "Network error — please try again.", true); })
-          .finally(function () { if (submit) { submit.disabled = false; submit.textContent = "Join the waitlist"; } });
+          .finally(function () { if (submit) { submit.disabled = false; submit.textContent = "Get early access"; } });
       });
     }
 
@@ -290,7 +274,8 @@
 
   // ── Hydrate from the CMS ────────────────────────────────────────────────
   function hydrate() {
-    fetch("/api/reins/content", { headers: { Accept: "application/json" } })
+    var url = "/api/reins/content" + (previewDraft ? "?draft=" + encodeURIComponent(previewDraft) : "");
+    fetch(url, { headers: { Accept: "application/json" } })
       .then(function (res) { return res.ok ? res.json() : null; })
       .then(function (data) {
         if (!data || !data.ok) return;

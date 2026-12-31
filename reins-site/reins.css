@@ -210,6 +210,17 @@ h3 { font-family: var(--font-display); }
 .btn-small { padding: 8px 16px; font-size: 0.88rem; }
 .btn[disabled] { opacity: 0.6; cursor: wait; }
 
+/* Trio — benefit cards / difference + believe points */
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+@media (max-width: 900px) { .trio { grid-template-columns: 1fr; } }
+
+/* Proof line */
+.proof {
+  margin: 22px 0 0; padding: 14px 16px; border: var(--border); border-radius: var(--radius);
+  background: var(--card); color: var(--ink); font-weight: 600; box-shadow: var(--card-shadow);
+  font-family: var(--font-display);
+}
+
 /* Footer */
 .site-foot { border-top: var(--border); padding: 46px 0; }
 .foot-inner { display: flex; flex-direction: column; gap: 6px; }
