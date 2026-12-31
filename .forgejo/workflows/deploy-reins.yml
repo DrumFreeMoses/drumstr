@@ -48,5 +48,6 @@ jobs:
       - name: Verify (public)
         run: |
           set -euo pipefail
-          curl -fsS --max-time 20 https://reins.drumfreeexperience.org/ | grep -q "Take the reins"
+          body=$(curl -fsS --max-time 20 https://reins.drumfreeexperience.org/)
+          echo "$body" | grep -q "Take the reins"
           echo "REINS DEPLOY VERIFIED"

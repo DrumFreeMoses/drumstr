@@ -39,6 +39,8 @@ jobs:
         run: |
           set -euo pipefail
           curl -fsS --max-time 20 https://drumstr.drumfreeexperience.org/ -o /dev/null
-          curl -fsS --max-time 20 https://drumstr.drumfreeexperience.org/alpha.html | grep -q "Brave testers wanted"
-          curl -fsS --max-time 20 https://drumstr.drumfreeexperience.org/orientation.html | grep -q "Alpha orientation"
+          alpha=$(curl -fsS --max-time 20 https://drumstr.drumfreeexperience.org/alpha.html)
+          echo "$alpha" | grep -q "Brave testers wanted"
+          orient=$(curl -fsS --max-time 20 https://drumstr.drumfreeexperience.org/orientation.html)
+          echo "$orient" | grep -q "Alpha orientation"
           echo "LANDING DEPLOY VERIFIED"
