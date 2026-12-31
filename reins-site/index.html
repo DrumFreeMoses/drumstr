@@ -1,20 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="bold">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Reins — take the reins, keep the reign. Capture your expertise into records you own and spin 24/7.">
-  <title>Reins — Take the reins. Keep the reign.</title>
+  <meta name="description" content="AI just ate entry-level. Skip it. Reins turns what you know into records you own — automation that runs for you, on a server you control.">
+  <title>Reins — Your first job is your own.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="reins.css?v=20261230">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="reins.css?v=20261231">
 </head>
 <body>
 
+  <div id="banner" class="banner" role="status" hidden></div>
+
   <header class="site-head">
     <div class="wrap head-inner">
-      <div class="brand">Reins</div>
+      <a class="brand" href="#top">Reins</a>
       <nav class="nav">
         <a href="#moment">The moment</a>
         <a href="#what">What it is</a>
@@ -22,136 +24,146 @@
         <a href="#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <a href="#inquiry" class="btn btn-small">Request a call</a>
+      <a href="#waitlist" class="btn btn-small">Get on the list</a>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow">Sovereign operations, for the knowledge worker</p>
-      <h1 class="hero-title">Take the reins.<br>Keep the reign.</h1>
-      <p class="hero-sub">Your job is being automated. Your expertise is not. Reins captures how you work into a private record library — then keeps it spinning as automation you own, on a server you control, with you holding the reins.</p>
-      <div class="hero-cta">
-        <a href="#inquiry" class="btn">Start with a conversation</a>
-        <a href="#what" class="textlink">See what it is &rarr;</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="moment" class="section">
-    <div class="wrap narrow">
-      <h2>The moment</h2>
-      <p class="lede">Two people, one truth — your knowledge outlives the job.</p>
-      <div class="two-col">
-        <div class="card">
-          <h3>You've already been replaced.</h3>
-          <p>The job is gone. The model does it now. The years of "here's how I actually do this" feel worthless because nobody's paying for them anymore. They're not worthless. They're the asset.</p>
-        </div>
-        <div class="card">
-          <h3>Or you can see it coming.</h3>
-          <p>You still have the job, but you've read the writing on the wall. You'd rather be holding the reins when the change arrives than be shown the door. Act before it's written.</p>
+  <main id="app">
+    <section class="hero" id="top">
+      <div class="wrap">
+        <p class="eyebrow">Sovereign ops for upstarts</p>
+        <h1 class="hero-title">Your first job<br>is your own.</h1>
+        <p class="hero-sub">AI just ate entry-level. So skip it. Reins turns what you know into records you own — automation that runs for you around the clock, on a server you control, with you holding the reins.</p>
+        <div class="hero-cta">
+          <a href="#waitlist" class="btn">Get on the list</a>
+          <a href="#what" class="textlink">See what it is &rarr;</a>
         </div>
       </div>
-      <p class="closer">Both paths lead to the same place: <strong>from being operated to being the operator.</strong></p>
-    </div>
-  </section>
+    </section>
 
-  <section class="section alt">
-    <div class="wrap narrow">
-      <h2>The bet</h2>
-      <p class="lede">You already get paid for your knowledge. That's the job. But you're undervalued — you rent your expertise for a wage, and the upside you build belongs to someone else. You can do better.</p>
-      <div class="steps">
-        <div class="step"><span class="num">1</span><h3>Capture</h3><p>How you actually work — the steps, the judgment calls, the tools — turned into records.</p></div>
-        <div class="step"><span class="num">2</span><h3>Own</h3><p>The library lives on your server. Not the company's. Not a vendor's. Yours to keep and take with you.</p></div>
-        <div class="step"><span class="num">3</span><h3>Spin</h3><p>The engine runs those records around the clock. You approve the moments that need judgment.</p></div>
-      </div>
-      <p class="closer">You train the replacement — but it's <strong>your</strong> replacement, licensed on your terms.</p>
-    </div>
-  </section>
-
-  <section id="what" class="section">
-    <div class="wrap narrow">
-      <h2>What Reins is</h2>
-      <div class="grid">
-        <div class="cell"><h3>The Record Library</h3><p>Your workflows, crystallized into reusable records. What you know, in a form that runs.</p></div>
-        <div class="cell"><h3>The Engine</h3><p>Schedules and executes those records. It never sleeps, never forgets, never gets bored.</p></div>
-        <div class="cell"><h3>You at the helm</h3><p>Human-in-the-loop where it matters: review, approve, decide. The machine does the work; you keep the judgment.</p></div>
-        <div class="cell"><h3>Sovereign by default</h3><p>Self-hosted on your own box, or hosted by us. Your data, your keys, your exit.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="journey" class="section alt">
-    <div class="wrap narrow">
-      <h2>The journey: zero to hero</h2>
-      <p class="lede">A rescue, then a rebuild.</p>
-      <ol class="journey">
-        <li><h3>Build — the handholding</h3><p>We sit with you and capture what you know into a working library. You leave with records that already run.</p></li>
-        <li><h3>Learn — the coaching</h3><p>We teach you to hold the reins: read the library, spin the records, add new ones, trust the loop.</p></li>
-        <li><h3>Keep it spinning — support</h3><p>Maintenance, upgrades, new records, unblocking. The library stays alive while you build the practice.</p></li>
-      </ol>
-      <p class="closer">Handholding at the start, coaching in the middle, independence at the end.</p>
-    </div>
-  </section>
-
-  <section id="pricing" class="section">
-    <div class="wrap narrow">
-      <h2>Pricing</h2>
-      <p class="lede">One thing is free, and it's the whole pitch.</p>
-      <div class="card highlight">
-        <h3>Capture one record — free</h3>
-        <p>We take a single workflow you do repeatedly, turn it into a record, and spin it — before you pay anything. You see the thing run.</p>
-      </div>
-      <p class="closer">The platform, the library build, the coaching, and the support are priced around the asset you're building. <a href="#inquiry">Ask us</a> — the conversation is where the number gets honest.</p>
-    </div>
-  </section>
-
-  <section id="proof" class="section alt">
-    <div class="wrap narrow">
-      <h2>The proof</h2>
-      <p class="lede">One person, one stack — running a community, a platform, and a practice, with time left to play drums. The machine handles scheduling, publishing, logging, and follow-up; the human does judgment. That proof is the product.</p>
-    </div>
-  </section>
-
-  <section id="faq" class="section">
-    <div class="wrap narrow">
-      <h2>The honest answers</h2>
-      <dl class="faq">
-        <dt>Isn't this just Zapier or n8n?</dt>
-        <dd>Those wire tools together. Reins captures <em>you</em> — your judgment, your workflow, your taste — into an asset you own. The difference is the library, and the sovereignty.</dd>
-        <dt>Am I building the thing that replaces me?</dt>
-        <dd>Only if you build it for someone else. Here you build it for yourself, and you keep the keys.</dd>
-        <dt>Why self-host?</dt>
-        <dd>A record library of your expertise is your most personal asset. It shouldn't live where it can be read, sold, or cut off.</dd>
-        <dt>I'm not technical.</dt>
-        <dd>That's exactly what Build and Learn are for. You bring the expertise; we bring the machine.</dd>
-      </dl>
-    </div>
-  </section>
-
-  <section id="inquiry" class="section alt">
-    <div class="wrap narrow">
-      <h2>Request a call</h2>
-      <p class="lede">Tell us where you stand. We'll write back within a day.</p>
-      <form id="inquiry-form" class="form" novalidate>
-        <div class="row">
-          <input type="text" id="inq-name" name="name" placeholder="Your name" autocomplete="name" aria-label="Your name">
-          <input type="email" id="inq-email" name="email" placeholder="you@example.com" autocomplete="email" required aria-label="Email address">
+    <section id="moment" class="section">
+      <div class="wrap narrow">
+        <h2>The moment</h2>
+        <p class="lede">Two kinds of people are reading this.</p>
+        <div class="two-col">
+          <div class="card"><h3>You're graduating into a machine.</h3><p>The internship is automated. The analyst role is a prompt. The ladder you were promised doesn't have rungs anymore. That's not a threat — it's a door.</p></div>
+          <div class="card"><h3>Or you're already building.</h3><p>You have skills, side projects, a taste for making things. What you don't have is a stack that turns your work into an asset — instead of another shift for someone else.</p></div>
         </div>
-        <fieldset class="stage">
-          <legend>Where are you?</legend>
-          <label><input type="radio" name="stage" value="displaced" checked> I've already been displaced</label>
-          <label><input type="radio" name="stage" value="early"> I can see it coming</label>
-        </fieldset>
-        <input type="text" id="inq-work" name="line_of_work" placeholder="What kind of work do you do? (e.g., ops, analysis, writing)" aria-label="Line of work">
-        <textarea id="inq-note" name="note" rows="3" placeholder="Anything you want us to know (optional)"></textarea>
-        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button type="submit" class="btn" id="inq-submit">Send</button>
-      </form>
-      <p class="fine">No spam. Your details go to a human, not a list. We only write back about Reins.</p>
-      <div id="inq-status" class="status" role="status" aria-live="polite" hidden></div>
-    </div>
-  </section>
+        <p class="closer">Both paths lead to the same place: <strong>from looking for a job to owning your work.</strong></p>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="wrap narrow">
+        <h2>The bet</h2>
+        <p class="lede">Your knowledge is the one thing a model can't take from you — unless you hand it over.</p>
+        <div class="steps">
+          <div class="step"><span class="num">1</span><h3>Capture</h3><p>How you actually work — the steps, the judgment calls, the tools — turned into records.</p></div>
+          <div class="step"><span class="num">2</span><h3>Own</h3><p>The library lives on your server. Not the company's. Not a vendor's. Yours to keep and take with you.</p></div>
+          <div class="step"><span class="num">3</span><h3>Spin</h3><p>The engine runs those records around the clock. You approve the moments that need judgment.</p></div>
+        </div>
+        <p class="closer">You train the replacement — but it's <strong>your</strong> replacement, licensed on your terms.</p>
+      </div>
+    </section>
+
+    <section id="what" class="section">
+      <div class="wrap narrow">
+        <h2>What Reins is</h2>
+        <div class="grid">
+          <div class="cell"><h3>The Record Library</h3><p>Your workflows, crystallized into reusable records. What you know, in a form that runs.</p></div>
+          <div class="cell"><h3>The Engine</h3><p>Schedules and executes those records. It never sleeps, never forgets, never gets bored.</p></div>
+          <div class="cell"><h3>You at the helm</h3><p>Human-in-the-loop where it matters: review, approve, decide. The machine does the work; you keep the judgment.</p></div>
+          <div class="cell"><h3>Sovereign by default</h3><p>Self-hosted on your own box, or hosted by us. Your data, your keys, your exit.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey" class="section alt">
+      <div class="wrap narrow">
+        <h2>The journey: zero to hero</h2>
+        <p class="lede">Start from zero. End up holding the reins.</p>
+        <ol class="journey">
+          <li><h3>Build — the handholding</h3><p>We sit with you and capture what you know into a working library. You leave with records that already run.</p></li>
+          <li><h3>Learn — the coaching</h3><p>We teach you to hold the reins: read the library, spin the records, add new ones, trust the loop.</p></li>
+          <li><h3>Keep it spinning — support</h3><p>Maintenance, upgrades, new records, unblocking. The library stays alive while you build the practice.</p></li>
+        </ol>
+        <p class="closer">Handholding at the start, coaching in the middle, independence at the end.</p>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="wrap narrow">
+        <h2>Pricing</h2>
+        <p class="lede">One thing is free, and it's the whole pitch.</p>
+        <div class="card highlight">
+          <h3>Capture one record — free</h3>
+          <p>We take a single workflow you do repeatedly, turn it into a record, and spin it — before you pay anything. You see the thing run.</p>
+        </div>
+        <p class="closer">The platform, the library build, the coaching, and the support are priced around the asset you're building. <a href="#inquiry">Ask us</a> — the conversation is where the number gets honest.</p>
+      </div>
+    </section>
+
+    <section id="proof" class="section alt">
+      <div class="wrap narrow">
+        <h2>The proof</h2>
+        <p class="lede">One person, one stack — running a community, a platform, and a practice, with time left to play drums. The machine handles scheduling, publishing, logging, and follow-up; the human does judgment. That proof is the product.</p>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="wrap narrow">
+        <h2>The honest answers</h2>
+        <dl class="faq">
+          <dt>Isn't this just Zapier or n8n?</dt>
+          <dd>Those wire tools together. Reins captures <em>you</em> — your judgment, your workflow, your taste — into an asset you own. The difference is the library, and the sovereignty.</dd>
+          <dt>Am I building the thing that replaces me?</dt>
+          <dd>Only if you build it for someone else. Here you build it for yourself, and you keep the keys.</dd>
+          <dt>Why self-host?</dt>
+          <dd>A record library of your expertise is your most personal asset. It shouldn't live where it can be read, sold, or cut off.</dd>
+          <dt>I'm not technical.</dt>
+          <dd>That's exactly what Build and Learn are for. You bring the expertise; we bring the machine.</dd>
+          <dt>I don't have a job yet.</dt>
+          <dd>Perfect. Your first job is your own — start with one record and build from there.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section id="waitlist" class="section alt">
+      <div class="wrap narrow">
+        <h2>Get on the list</h2>
+        <p class="lede">Early access, first records, and the occasional dispatch. No spam — one email when the door opens.</p>
+        <form id="waitlist-form" class="form" novalidate>
+          <div class="row">
+            <input id="wl-name" type="text" name="name" placeholder="Your name" autocomplete="name" aria-label="Your name">
+            <input id="wl-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required aria-label="Email address">
+          </div>
+          <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button type="submit" class="btn" id="wl-submit">Join the waitlist</button>
+        </form>
+        <p class="fine">Double opt-in. Unsubscribe anytime.</p>
+        <div id="wl-status" class="status" role="status" aria-live="polite" hidden></div>
+      </div>
+    </section>
+
+    <section id="inquiry" class="section">
+      <div class="wrap narrow">
+        <h2>Talk to us</h2>
+        <p class="lede">Tell us where you stand. We'll write back within a day.</p>
+        <form id="inquiry-form" class="form" novalidate>
+          <div class="row">
+            <input type="text" id="inq-name" name="name" placeholder="Your name" autocomplete="name" aria-label="Your name">
+            <input type="email" id="inq-email" name="email" placeholder="you@example.com" autocomplete="email" required aria-label="Email address">
+          </div>
+          <input type="text" id="inq-work" name="line_of_work" placeholder="What do you want to build? (optional)" aria-label="Line of work">
+          <textarea id="inq-note" name="note" rows="3" placeholder="Anything you want us to know (optional)"></textarea>
+          <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button type="submit" class="btn" id="inq-submit">Send</button>
+        </form>
+        <p class="fine">No spam. Your details go to a human. We only write back about Reins.</p>
+        <div id="inq-status" class="status" role="status" aria-live="polite" hidden></div>
+      </div>
+    </section>
+  </main>
 
   <footer class="site-foot">
     <div class="wrap foot-inner">
@@ -161,6 +173,6 @@
     </div>
   </footer>
 
-  <script src="reins.js?v=20261230"></script>
+  <script src="reins.js?v=20261231"></script>
 </body>
 </html>
