@@ -1,0 +1,65 @@
+name: Deploy Soloprise
+
+# Deploys the static Soloprise site (soloprise-site/) to /var/www/soloprise on
+# the VPS (runner-local, no SSH keys). Also keeps /var/www/reins in sync while
+# reins.drumfreeexperience.org still serves the same files.
+# Triggers: push to soloprise-site/** or manual dispatch.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'soloprise-site/**'
+      - '.forgejo/workflows/deploy-soloprise.yml'
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Sync soloprise-site -> /var/www/soloprise + verify
+    runs-on: self-hosted
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Sync files
+        run: |
+          set -euo pipefail
+          for dest in /var/www/soloprise /var/www/reins; do
+            if [ -w "$dest" ]; then
+              rsync -a --delete soloprise-site/ "$dest/"
+            elif sudo -n true 2>/dev/null; then
+              sudo -n rsync -a --delete soloprise-site/ "$dest/"
+            else
+              echo "ERROR: runner cannot write $dest (no write perm, no passwordless sudo)"
+              ls -ld "$dest" || true
+              exit 1
+            fi
+          done
+          echo "soloprise synced (soloprise + reins roots)"
+
+      - name: Install nginx confs + reload
+        run: |
+          set -euo pipefail
+          if sudo -n true 2>/dev/null; then
+            sudo -n cp infra/nginx/soloprise.conf /etc/nginx/conf.d/soloprise.conf
+            sudo -n cp infra/nginx/reins.conf /etc/nginx/conf.d/reins.conf
+            sudo -n nginx -t
+            sudo -n systemctl reload nginx
+            echo "nginx confs installed + reloaded"
+          else
+            echo "WARN: no passwordless sudo — install infra/nginx/soloprise.conf manually and reload nginx"
+          fi
+
+      - name: Verify (local + public)
+        run: |
+          set -euo pipefail
+          grep -q "Capture your magic" /var/www/soloprise/index.html
+          echo "local deploy verified"
+          if getent hosts soloprise.drumfreeexperience.org >/dev/null 2>&1; then
+            body=$(curl -fsS --max-time 20 https://soloprise.drumfreeexperience.org/)
+            echo "$body" | grep -q "Capture your magic"
+            echo "SOLOPRISE PUBLIC VERIFIED"
+          else
+            echo "WARN: soloprise.drumfreeexperience.org does not resolve yet — add the Cloudflare DNS record, then re-run"
+          fi

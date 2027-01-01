@@ -24,7 +24,7 @@
     var confirmed = params.get("confirmed");
     var unsub = params.get("unsubscribed");
     var msg = null;
-    if (confirmed === "1") msg = "You're on the list. Welcome — your first job is your own.";
+    if (confirmed === "1") msg = "You're on the list. Welcome — you are the enterprise.";
     else if (confirmed === "already") msg = "You're already confirmed. Welcome back.";
     else if (confirmed === "invalid") msg = "That confirmation link didn't work.";
     else if (confirmed === "error") msg = "Something went wrong confirming. Try again.";
