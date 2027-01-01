@@ -1,0 +1,11 @@
+{
+  "name": "first-impression-social-1x1",
+  "model": "black-forest-labs/flux-1.1-pro",
+  "aspect_ratio": "1:1",
+  "prompt": "Editorial screenprint poster illustration, warm cream paper background (#fff7e8), deep near-black ink lines (#0d0d0d), one bold vermilion orange accent (#ff3d00), subtle halftone grain, confident flat shapes, generous negative space, modern bold graphic design, no gradients or photorealism. A solitary maker at work in a sunlit studio — mid-flow: sleeves rolled, hands crafting the real thing (a small physical craft object on the workbench and an open notebook beside it), fully absorbed and alive. Around them swirl elegant vermilion ribbons and paper-plane arcs carrying little tasks away by themselves, suggesting invisible automation handling the busywork so the person can create. The feeling: reclaimed time, personal sovereignty, quiet joy, magic captured. Square composition, subject centered, balanced orbit of vermilion ribbons, strong at thumbnail size. Absolutely no text, no letters, no numbers, no words, no logos, no watermarks, no user-interface screens, no charts, no device mockups.",
+  "prediction_id": "bx80hd82sdrmw0d2tecba0cmec",
+  "file": "first-impression-social-1x1.png",
+  "bytes": 1478928,
+  "generated_at": "2027-01-01T23:31:31.166Z",
+  "agent": "HeQheru"
+}

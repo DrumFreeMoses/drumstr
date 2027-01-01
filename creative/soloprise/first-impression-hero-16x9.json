@@ -1,0 +1,11 @@
+{
+  "name": "first-impression-hero-16x9",
+  "model": "black-forest-labs/flux-1.1-pro",
+  "aspect_ratio": "16:9",
+  "prompt": "Editorial screenprint poster illustration, warm cream paper background (#fff7e8), deep near-black ink lines (#0d0d0d), one bold vermilion orange accent (#ff3d00), subtle halftone grain, confident flat shapes, generous negative space, modern bold graphic design, no gradients or photorealism. A solitary maker at work in a sunlit studio — mid-flow: sleeves rolled, hands crafting the real thing (a small physical craft object on the workbench and an open notebook beside it), fully absorbed and alive. Around them swirl elegant vermilion ribbons and paper-plane arcs carrying little tasks away by themselves, suggesting invisible automation handling the busywork so the person can create. The feeling: reclaimed time, personal sovereignty, quiet joy, magic captured. Wide horizontal composition, subject placed right of center, expansive cream space on the left for headline copy. Absolutely no text, no letters, no numbers, no words, no logos, no watermarks, no user-interface screens, no charts, no device mockups.",
+  "prediction_id": "mbxvn8p2z9rmr0d2tebt7zqdjg",
+  "file": "first-impression-hero-16x9.png",
+  "bytes": 1229639,
+  "generated_at": "2027-01-01T23:31:14.900Z",
+  "agent": "HeQheru"
+}
