@@ -5,8 +5,21 @@
 
   var THEMES = ["bold", "editorial", "terminal"];
   var params = new URLSearchParams(window.location.search);
-  var previewTheme = params.get("theme");
-  var previewDraft = params.get("draft");
+  // Tolerate a stray '?' where '&' was meant: ?draft=f?theme=terminal
+  function previewParam(name) {
+    var v = params.get(name);
+    if (!v) return null;
+    var cut = v.indexOf("?");
+    if (cut !== -1) {
+      var tail = new URLSearchParams(v.slice(cut + 1));
+      Array.from(tail.keys()).forEach(function (k) { if (!params.get(k)) params.set(k, tail.get(k)); });
+      v = v.slice(0, cut);
+      params.set(name, v);
+    }
+    return v || null;
+  }
+  var previewDraft = previewParam("draft");
+  var previewTheme = previewParam("theme");
   if (previewTheme && THEMES.indexOf(previewTheme) !== -1) {
     document.documentElement.setAttribute("data-theme", previewTheme);
   }
