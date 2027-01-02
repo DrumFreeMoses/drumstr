@@ -109,13 +109,6 @@ a:hover { text-decoration: underline; }
 }
 .hero-sub { font-size: 1.15rem; color: var(--muted); max-width: 640px; margin: 0 0 34px; }
 .hero-cta { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
-.hero-art { margin: 56px 0 0; }
-.hero-art img {
-  display: block; width: 100%; height: auto;
-  border: var(--border); border-radius: var(--radius);
-  box-shadow: var(--card-shadow);
-  background: var(--bg-alt);
-}
 .textlink { font-size: 1rem; color: var(--muted); }
 .textlink:hover { color: var(--ink); text-decoration: none; }
 
