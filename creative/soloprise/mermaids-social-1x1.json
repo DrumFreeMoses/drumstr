@@ -1,0 +1,12 @@
+{
+  "name": "mermaids-social-1x1",
+  "model": "black-forest-labs/flux-1.1-pro",
+  "aspect_ratio": "1:1",
+  "prompt": "Editorial screenprint poster illustration, warm cream paper background (#fff7e8), deep near-black ink lines (#0d0d0d), one bold vermilion orange accent (#ff3d00), subtle halftone grain, confident flat shapes, generous negative space, modern bold graphic design, no gradients or photorealism. A woman artist drawing a mermaid in her sketchbook at a sunlit studio table — mid-flow, absorbed and smiling, pen in hand, a real mermaid with a long graceful tail taking shape on the page. Around her drift delicate vermilion ribbons and paper-plane arcs carrying little tasks away by themselves, suggesting invisible automation handling the busywork so she can create. The promise made visible: reclaimed time, the magic you would make if the admin vanished — drawing mermaids. Square composition, subject centered, the mermaid drawing and ribbons forming a balanced emblem, strong at thumbnail size. Absolutely no text, no letters, no numbers, no words, no logos, no watermarks, no user-interface screens, no charts, no device mockups.",
+  "prediction_id": "ntz1arwfz1rmt0d2tfesyn2etm",
+  "file": "mermaids-social-1x1.png",
+  "bytes": 1116395,
+  "generated_at": "2027-01-02T00:47:26.061Z",
+  "agent": "HeQheru",
+  "theme": "mermaids — draw mermaids"
+}
